@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Problemas del Técnico Salesiano</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#1ea7ff;--muted:#9aa7bf}
+    *{box-sizing:border-box;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+    body{margin:0;background:linear-gradient(180deg,#071022 0%, #0f1724 100%);color:#e6eef8}
+    .wrap{max-width:1100px;margin:40px auto;padding:28px}
+    header{display:flex;gap:16px;align-items:center}
+    header img.logo{width:70px;height:70px;border-radius:12px;object-fit:cover;box-shadow:0 6px 20px rgba(0,0,0,.6)}
+    header h1{margin:0;font-size:28px}
+    header p{margin:0;color:var(--muted)}
+    .controls{display:flex;gap:8px;margin-top:18px;align-items:center}
+    .btn{background:transparent;border:1px solid rgba(255,255,255,.08);padding:8px 12px;border-radius:10px;cursor:pointer;color:var(--accent)}
+    .btn.active{background:linear-gradient(90deg,var(--accent),#7fd3ff);color:#072236;border:1px solid rgba(0,0,0,.2);box-shadow:0 6px 20px rgba(30,167,255,.12)}
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:20px;margin-top:20px}
+    .main{background:linear-gradient(180deg,rgba(255,255,255,.02),transparent);padding:18px;border-radius:14px}
+    .card{display:flex;gap:14px;padding:14px;border-radius:10px;background:rgba(255,255,255,.02);margin-bottom:12px;align-items:flex-start}
+    .card img{width:120px;height:80px;border-radius:8px;object-fit:cover;flex-shrink:0}
+    .card h3{margin:0 0 6px 0}
+    .tags{display:flex;gap:8px;flex-wrap:wrap}
+    .tag{font-size:12px;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.03);color:var(--muted)}
+    .aside{position:sticky;top:24px}
+    .panel{background:rgba(255,255,255,.02);padding:14px;border-radius:12px}
+    .search{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.04);background:transparent;color:inherit}
+    .filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .accordion{border-radius:8px;padding:12px;margin-bottom:8px;background:linear-gradient(180deg,rgba(255,255,255,.01),transparent)}
+    .accordion h4{display:flex;justify-content:space-between;align-items:center;margin:0}
+    .hidden{display:none}
+    .counter{display:inline-flex;gap:8px;align-items:center}
+    .counter button{background:transparent;border:1px solid rgba(255,255,255,.04);padding:6px 8px;border-radius:8px;cursor:pointer}
+    footer{margin-top:26px;color:var(--muted);font-size:13px}
+    .chip{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.02)}
+    /* animations */
+    .fade-in{animation:fade .45s ease both}
+    @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+    /* large screen tweaks */
+    @media (max-width:1000px){.grid{grid-template-columns:1fr} .aside{position:static}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img class="logo" src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=0b5d8d8d44f3fbd28f5ef7b50d8f2c7a" alt="logo">
+      <div>
+        <h1>Problemas del Técnico Salesiano</h1>
+        <p>Ficha interactiva para identificar y explorar problemas frecuentes en el curso (sin incluir mala infraestructura).</p>
+      </div>
+    </header>
+
+    <div class="controls">
+      <div class="filters">
+        <button class="btn active" data-filter="all">Todos</button>
+        <button class="btn" data-filter="robo">Robo en el curso</button>
+        <button class="btn" data-filter="bullying">Bullying</button>
+        <button class="btn" data-filter="bajas">Bajas notas</button>
+        <button class="btn" data-filter="comportamiento">Mal comportamiento</button>
+      </div>
+      <div style="margin-left:auto;display:flex;gap:10px;align-items:center">
+        <span class="chip">Interactivo • PC</span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <main class="main">
+        <input id="search" class="search" placeholder="Buscar problema, palabra clave..." />
+
+        <section id="list" style="margin-top:16px">
+          <!-- Cards inserted by JS -->
+        </section>
+
+        <section style="margin-top:18px">
+          <h3>Linea de tiempo — acciones recomendadas</h3>
+          <div style="margin-top:10px">
+            <div class="accordion" data-type="timeline">
+              <h4>Inmediato <span class="tag">0–24h</span></h4>
+              <div class="fold" style="margin-top:8px;color:var(--muted)">Separar a las personas involucradas, documentar (hora, lugar, testigos), notificar a coordinador.</div>
+            </div>
+            <div class="accordion" data-type="timeline">
+              <h4>Corto plazo <span class="tag">1–7 días</span></h4>
+              <div class="fold" style="margin-top:8px;color:var(--muted)">Reunión con familias, seguimiento psicológico, registro de incidencia en cuaderno de convivencia.</div>
+            </div>
+            <div class="accordion" data-type="timeline">
+              <h4>Mediano plazo <span class="tag">>7 días</span></h4>
+              <div class="fold" style="margin-top:8px;color:var(--muted)">Intervenciones pedagógicas, talleres de convivencia, monitoreo de progreso académico y conductual.</div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <aside class="aside">
+        <div class="panel">
+          <h3>Resumen rápido</h3>
+          <p style="color:var(--muted)">Filtra por tipo de problema, abre una tarjeta para ver detalles, y usa los botones dentro de cada tarjeta para indicar cuántas veces has visto el problema.</p>
+          <div style="margin-top:12px">
+            <h4>Estadísticas</h4>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <div style="flex:1;text-align:center">
+                <div style="font-size:20px;font-weight:700" id="stat-robo">0</div>
+                <div style="color:var(--muted);font-size:13px">Robo</div>
+              </div>
+              <div style="flex:1;text-align:center">
+                <div style="font-size:20px;font-weight:700" id="stat-bullying">0</div>
+                <div style="color:var(--muted);font-size:13px">Bullying</div>
+              </div>
+              <div style="flex:1;text-align:center">
+                <div style="font-size:20px;font-weight:700" id="stat-bajas">0</div>
+                <div style="color:var(--muted);font-size:13px">Bajas notas</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="height:12px"></div>
+
+        <div class="panel">
+          <h3>Consejos rápidos</h3>
+          <ul style="color:var(--muted)">
+            <li>Registrar pruebas (fotos, capturas, testigos).</li>
+            <li>Crear protocolos claros para entrega de objetos personales.</li>
+            <li>Plan de apoyo académico para estudiantes con bajas notas.</li>
+            <li>Talleres de convivencia y mediación entre pares.</li>
+          </ul>
+        </div>
+
+        <div style="height:12px"></div>
+
+        <div class="panel">
+          <h3>Recursos</h3>
+          <div style="color:var(--muted);font-size:13px">Guías internas, plan de convivencia y contacto con orientación (no incluidos aquí).</div>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      <div>Hecho para uso informativo. No contiene formularios ni recolección de datos.</div>
+    </footer>
+  </div>
+
+  <script>
+    // Datos (excluye mala infraestructura, como pidió)
+    const PROBLEMAS = [
+      {
+        id:1,
+        tipo:'robo',
+        titulo:'Robo de objetos personales en el aula',
+        resumen:'Pérdida de mochilas y pertenencias dejadas sin supervisión durante clase o descanso.',
+        imagen:'https://images.unsplash.com/photo-1529688530647-0f7f3e17b6c8?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=6a9b8e2f6e3c8b9f3a2a',
+        detalles:'Suele ocurrir cuando los estudiantes dejan mochilas sin vigilancia. Recomendado asegurar pertenencias y llevar registro de incidencias.'
+      },
+      {
+        id:2,
+        tipo:'bullying',
+        titulo:'Acoso verbal y exclusión social',
+        resumen:'Grupos que excluyen a compañeros, burlas repetitivas y apodos humillantes.',
+        imagen:'https://images.unsplash.com/photo-1503342452485-86f7d7a4f6f1?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=3f7f3d9e5d4c6b7a8a9b',
+        detalles:'Intervenciones tempranas y soporte psicológico pueden reducir el impacto. Mantener registros y testigos.'
+      },
+      {
+        id:3,
+        tipo:'bajas',
+        titulo:'Baja rendición académica general',
+        resumen:'Varios estudiantes con calificaciones por debajo del promedio esperado.',
+        imagen:'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=0b6f8c3d4a5e6b7c8d9e',
+        detalles:'Identificar causas: ausencias, falta de recursos, método de enseñanza. Crear plan de refuerzo y seguimiento.'
+      },
+      {
+        id:4,
+        tipo:'comportamiento',
+        titulo:'Falta de respeto y desorden en clase',
+        resumen:'Interrupciones constantes, no cumplimiento de normas y respuestas agresivas al profesor.',
+        imagen:'https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=9b8c7d6e5f4a3b2c1d0e',
+        detalles:'Aplicar normas progresivas, reforzamiento positivo y comunicación con las familias.'
+      }
+    ];
+
+    const listEl = document.getElementById('list');
+    const search = document.getElementById('search');
+
+    function renderCards(filter='all', query=''){
+      listEl.innerHTML='';
+      const q = query.trim().toLowerCase();
+      const filtered = PROBLEMAS.filter(p=> (filter==='all' || p.tipo===filter) && (p.titulo.toLowerCase().includes(q) || p.resumen.toLowerCase().includes(q)));
+      if(filtered.length===0){ listEl.innerHTML='<div style="color:var(--muted)">No se encontraron problemas que coincidan.</div>'; return; }
+      filtered.forEach(p=>{
+        const div = document.createElement('div'); div.className='card fade-in';
+        div.innerHTML = `
+          <img src="${p.imagen}" alt="${p.titulo}" />
+          <div style="flex:1">
+            <h3>${p.titulo}</h3>
+            <div style="color:var(--muted);margin-bottom:6px">${p.resumen}</div>
+            <div class="tags">
+              <div class="tag">Tipo: ${p.tipo}</div>
+              <div class="tag">ID: ${p.id}</div>
+            </div>
+            <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
+              <button class="btn" data-action="toggle" data-id="${p.id}">Ver detalles</button>
+              <div class="counter" style="margin-left:auto">
+                <span style="color:var(--muted);font-size:13px">Veces reportado:</span>
+                <button data-action="minus" data-id="${p.id}">-</button>
+                <div id="count-${p.id}" style="min-width:30px;text-align:center">0</div>
+                <button data-action="plus" data-id="${p.id}">+</button>
+              </div>
+            </div>
+            <div id="details-${p.id}" class="hidden" style="margin-top:12px;color:var(--muted);border-top:1px dashed rgba(255,255,255,.03);padding-top:8px">${p.detalles}</div>
+          </div>
+        `;
+        listEl.appendChild(div);
+      });
+    }
+
+    // counters state
+    const counters = {};
+    PROBLEMAS.forEach(p=>counters[p.id]=0);
+
+    // initial render
+    renderCards();
+    updateStats();
+
+    // filter buttons
+    document.querySelectorAll('.btn[data-filter]').forEach(b=>{
+      b.addEventListener('click',()=>{
+        document.querySelectorAll('.btn[data-filter]').forEach(x=>x.classList.remove('active'));
+        b.classList.add('active');
+        const f = b.getAttribute('data-filter');
+        renderCards(f, search.value);
+      });
+    });
+
+    // event delegation for card buttons
+    listEl.addEventListener('click',e=>{
+      const btn = e.target.closest('button'); if(!btn) return;
+      const action = btn.getAttribute('data-action');
+      const id = Number(btn.getAttribute('data-id'));
+      if(action==='toggle'){
+        const det = document.getElementById('details-'+id);
+        if(det) det.classList.toggle('hidden');
+      }
+      if(action==='plus' || action==='minus'){
+        if(action==='plus') counters[id]++;
+        else counters[id] = Math.max(0, counters[id]-1);
+        document.getElementById('count-'+id).textContent = counters[id];
+        updateStats();
+      }
+    });
+
+    // search
+    search.addEventListener('input', ()=>{
+      const active = document.querySelector('.btn.active').getAttribute('data-filter') || 'all';
+      renderCards(active, search.value);
+    });
+
+    function updateStats(){
+      const sum = (t)=>PROBLEMAS.filter(p=>p.tipo===t).reduce((acc,p)=>acc + counters[p.id],0);
+      document.getElementById('stat-robo').textContent = sum('robo');
+      document.getElementById('stat-bullying').textContent = sum('bullying');
+      document.getElementById('stat-bajas').textContent = sum('bajas');
+    }
+
+    // make filter attribute on main filter buttons for easier selection
+    document.querySelectorAll('.filters button').forEach(b=>{
+      if(!b.hasAttribute('data-filter') && b.textContent) b.setAttribute('data-filter', b.textContent.toLowerCase().trim());
+    });
+
+    // small UX: allow keyboard navigation to search
+    document.addEventListener('keydown', e=>{ if(e.key==='/' && document.activeElement!==search){ e.preventDefault(); search.focus(); }});
+  </script>
+</body>
+</html>
